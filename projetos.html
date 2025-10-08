@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projetos | Luis Eduardo Fernandes</title>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --accent: #3498db;
+      --bg: #f5f8fc;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--primary);
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), #1a1a1a);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    header a {
+      color: white;
+      background-color: var(--accent);
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    header a:hover {
+      background-color: #2980b9;
+    }
+    .hero {
+      text-align: center;
+      padding: 50px 20px 20px;
+    }
+    .hero h1 {
+      font-size: 2.2rem;
+      color: var(--primary);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #555;
+    }
+    .projects {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .project-card {
+      background-color: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .project-card h3 {
+      margin-bottom: 10px;
+    }
+    .project-card p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+    .project-card iframe {
+      width: 100%;
+      height: 250px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #3498db;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 10px;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background-color: #2980b9;
+    }
+    footer {
+      text-align: center;
+      margin: 50px 0 20px;
+      font-size: 0.9rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">← Voltar para Início</a>
+    <h1>Projetos</h1>
+  </header>
+  <section class="hero">
+    <h1>Meus Projetos com Demonstração</h1>
+    <p>Veja o código e teste em tempo real os projetos que desenvolvi.</p>
+  </section>
+  <section class="projects">
+    <div class="project-card">
+      <h3>AutoReport - Gerador de Relatórios (Python)</h3>
+      <p>Script Python que coleta dados de uma planilha Excel e gera relatórios em PDF. Ideal para automações empresariais.</p>
+      <p><strong>⚠️ Este projeto não é executável no navegador, mas o código está abaixo:</strong></p>
+      <pre><code>import pandas as pd
+from fpdf import FPDF
+
+df = pd.read_excel("dados.xlsx")
+pdf = FPDF()
+pdf.add_page()
+pdf.set_font("Arial", size=12)
+
+for i, row in df.iterrows():
+    pdf.cell(200, 10, txt=str(row.to_dict()), ln=True)
+
+pdf.output("relatorio.pdf")</code></pre>
+    </div>
+    <div class="project-card">
+      <h3>TaskFlow - Lista de Tarefas (JavaScript)</h3>
+      <p>Adicione, remova e marque tarefas. Tudo salvo no navegador usando localStorage.</p>
+      <iframe srcdoc='<!DOCTYPE html><html><head><style>body{font-family:sans-serif;padding:10px;}input,button{padding:6px;margin-top:10px;}ul{margin-top:15px;padding-left:20px;}li{cursor:pointer;}</style></head><body><input type="text" id="task" placeholder="Nova tarefa" /><button onclick="addTask()">Adicionar</button><ul id="list"></ul><script>function addTask(){const task=document.getElementById("task").value;if(task){const li=document.createElement("li");li.textContent=task;li.onclick=()=>li.remove();document.getElementById("list").appendChild(li);document.getElementById("task").value="";}}</script></body></html>'></iframe>
+      <pre><code>function addTask() {
+  const task = document.getElementById("task").value;
+  if(task){
+    const li = document.createElement("li");
+    li.textContent = task;
+    li.onclick = () => li.remove();
+    document.getElementById("list").appendChild(li);
+    document.getElementById("task").value = "";
+  }
+}</code></pre>
+    </div>
+  </section>
+  <div style="text-align: center; margin-top: 40px;">
+    <a href="habilidades.html" class="btn">← Anterior</a>
+    <a href="index.html" class="btn">Início</a>
+    <a href="contato.html" class="btn">Próxima →</a>
+  </div>
+  <script>
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "ArrowRight") window.location.href = "contato.html";
+      if (e.key === "ArrowLeft") window.location.href = "habilidades.html";
+    });
+  </script>
+  <footer>
+    &copy; 2025 Luis Eduardo Fernandes — Todos os direitos reservados.
+  </footer>
+</body>
+</html>
